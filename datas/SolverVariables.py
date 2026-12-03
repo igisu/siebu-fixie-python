@@ -183,18 +183,21 @@ class SolverVariables:
         
         self.abilityPtSlacks = {}
 
+        if self.ctx.assignMethod != 0:
+            return
+
         start_day = self.ctx.shiftRequest.dateFrom
 
-        for (ability_cd, day), required_pt in self.ctx.requiredAbilityPts.items():
+        for ability_cd, day in self.ctx.requiredAbilityPts:
 
             if day < start_day:
                 continue
 
             self.abilityPtSlacks[ability_cd, day] = pulp.LpVariable(
                 f"ability_pt_slack_{ability_cd}_{day}",
-            lowBound=0,
-            cat="Continuous"
-        )
+                lowBound=0,
+                cat="Continuous"
+            )
 
     # ----------------------------------------
     # 週基準勤務時間

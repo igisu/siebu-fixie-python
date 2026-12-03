@@ -20,10 +20,11 @@ class SolverConstraints:
     # ----------------------------------------    
     def add_all(self):
         # modeがRelaxedになっているときには、必要リソースと週勤務日数にslackを追加
-        # modeがStrict, Relaxedの双方で、割り当て比、飛び石、週勤務日数、必要アビリティPtにもslackを追加
+        # 割り当て比、飛び石、週勤務日数のほか、優先順の場合は必要能力PTにもslackを追加
         self.addFundamental()
         self.addAvoidStepstoneConstraint()
-        self.addRequiredAbilityPtConstraint()
+        if self.ctx.assignMethod == 0:
+            self.addRequiredAbilityPtConstraint()
         self.addFixedShiftConstraint()
 
         if self.ctx.shiftRequest.isConstraintEnabled(Constraints.REQUIRE_RESOURCE.value):
