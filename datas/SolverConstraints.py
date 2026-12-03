@@ -304,11 +304,16 @@ class SolverConstraints:
                 if ability_cd in pattern
             )
 
-            slack = self.vars.abilityPtSlacks[ability_cd, day]
+            # 同じスラックで不足と超過を表し、目的関数で絶対差を最小化する。
+            deviation = self.vars.abilityPtSlacks[ability_cd, day]
 
             self.model += (
-                total_pt + slack >= required_pt,
+                total_pt + deviation >= required_pt,
                 f"RequiredAbilityPt_{ability_cd}_{day}"
+            )
+            self.model += (
+                total_pt - deviation <= required_pt,
+                f"ExcessAbilityPt_{ability_cd}_{day}"
             )
 
     # ----------------------------------------
