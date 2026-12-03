@@ -99,12 +99,12 @@ class ShiftSolver:
         solve_start = time.perf_counter()
 
         # gapRelで局所最適解を最後まで探索せずに途中で打ち切れる(これがないとかなり処理時間がかかる)
+        # CBCの既定の逐次実行を使う。threads=1もスレッド指定として渡される。
         status = model.solve(
             pulp.PULP_CBC_CMD(
                 msg=True,
                 timeLimit=60,
                 gapRel=0.05,
-                threads=1
             )
         )
 
