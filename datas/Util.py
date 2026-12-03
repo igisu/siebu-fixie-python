@@ -1,4 +1,5 @@
 from datetime import datetime, date, timedelta
+import math
 import calendar
 
 class Util:
@@ -62,7 +63,7 @@ class Util:
         """分（int）から時間（独自記法）へ変換する"""   
 
         # 時間と余りの分に分解
-        hours = floor(minutes / 60)
+        hours = math.floor(minutes / 60)
         minutes = minutes % 60  
         
         # 分を「小数第1位の数値」に変換（例: 10分なら 1）

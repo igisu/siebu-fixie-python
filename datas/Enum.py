@@ -18,3 +18,4 @@ class Constraints(Enum):
     EXCLUSION = "exclusion"
     DAILY_WORK_LIMIT = "daily_work_limit"
     WEEKLY_WORKDAY = "weekly_workday"
+    REQUIRE_RESOURCE = "require_resource"
