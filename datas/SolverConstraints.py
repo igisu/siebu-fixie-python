@@ -24,8 +24,10 @@ class SolverConstraints:
         self.addFundamental()
         self.addAvoidStepstoneConstraint()
         self.addRequiredAbilityPtConstraint()
-        self.addFixedShiftConstraint()      
-        self.addRequiredResourceConstraint()
+        self.addFixedShiftConstraint()
+
+        if self.ctx.shiftRequest.isConstraintEnabled(Constraints.REQUIRE_RESOURCE.value):
+            self.addRequiredResourceConstraint()
 
         # 成約の色付け
         if self.ctx.shiftRequest.isConstraintEnabled(Constraints.WEEKLY_WORKING_TIME.value):

@@ -1,5 +1,5 @@
 import pulp
-from datas.Enum import SolveMode
+from datas.Enum import SolveMode, Constraints
 
 class SolverVariables:
 
@@ -152,28 +152,29 @@ class SolverVariables:
         self.resourceShortageSlack = {}
         self.resourceExcessSlack = {}
 
-        if self.mode == SolveMode.RELAXED:
+        if not self.ctx.shiftRequest.isConstraintEnabled(Constraints.REQUIRE_RESOURCE.value):
+            return
+
+        date_from = self.ctx.shiftRequest.dateFrom
+
+        for ability_cd, day in self.ctx.requiredResources:
         
-            date_from = self.ctx.shiftRequest.dateFrom
+            if day < date_from:
+                continue
 
-            for (ability_cd, day), required in self.ctx.requiredResources.items():
-            
-                if day < date_from:
-                    continue
+            key = (ability_cd, day)
 
-                key = (ability_cd, day)
+            self.resourceShortageSlack[key] = pulp.LpVariable(
+                f"resource_shortage_{ability_cd}_{day}",
+                lowBound=0,
+                cat="Continuous"
+            )
 
-                self.resourceShortageSlack[key] = pulp.LpVariable(
-                    f"resource_shortage_{ability_cd}_{day}",
-                    lowBound=0,
-                    cat="Continuous"
-                )
-
-                self.resourceExcessSlack[key] = pulp.LpVariable(
-                    f"resource_excess_{ability_cd}_{day}",
-                    lowBound=0,
-                    cat="Continuous"
-                )
+            self.resourceExcessSlack[key] = pulp.LpVariable(
+                f"resource_excess_{ability_cd}_{day}",
+                lowBound=0,
+                cat="Continuous"
+            )
 
     # ----------------------------------------
     # 必要アビリティPt用Slack変数
